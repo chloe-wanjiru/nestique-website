@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nestique - Discover Your Dream Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF8F5;
+            --beige: #F5F0E8;
+            --sand: #E8E0D5;
+            --tan: #D4C4B0;
+            --brown: #8B7355;
+            --dark-brown: #5C4A3A;
+            --charcoal: #3D3D3D;
+            --white: #FFFFFF;
+            --accent: #C9A87C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brown);
+        }
+
+        .saved-count {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--sand) 100%);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--brown);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin: 2rem auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: var(--dark-brown);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--brown);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-outline:hover {
+            background: var(--dark-brown);
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--brown);
+            font-size: 1.1rem;
+        }
+
+        /* Room Gallery */
+        .gallery-section {
+            background: var(--white);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--sand);
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--dark-brown);
+            color: white;
+            border-color: var(--dark-brown);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .save-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: white;
+            color: var(--dark-brown);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: fit-content;
+        }
+
+        .save-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .save-btn.saved {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Trending Designs Carousel */
+        .trending-section {
+            background: var(--beige);
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .trend-card {
+            flex: 0 0 350px;
+            scroll-snap-align: start;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .trend-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .trend-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .trend-card-content {
+            padding: 1.5rem;
+        }
+
+        .trend-card h3 {
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .trend-card p {
+            color: var(--brown);
+            font-size: 0.95rem;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--dark-brown);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: var(--dark-brown);
+            color: white;
+        }
+
+        /* Before & After Section */
+        .before-after-section {
+            background: var(--white);
+        }
+
+        .ba-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ba-slider-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .ba-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ba-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ba-before {
+            z-index: 1;
+        }
+
+        .ba-after {
+            z-index: 2;
+            width: 50%;
+            overflow: hidden;
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: white;
+            z-index: 3;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+
+        .ba-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ba-handle-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .ba-labels {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .ba-label {
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .ba-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Featured Products */
+        .products-section {
+            background: var(--beige);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--dark-brown);
+            margin-bottom: 0.3rem;
+        }
+
+        .product-info p {
+            color: var(--brown);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .view-product-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--dark-brown);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .view-product-btn:hover {
+            background: var(--brown);
+        }
+
+        /* Saved Sidebar */
+        .saved-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .saved-sidebar.open {
+            right: 0;
+        }
+
+        .saved-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--sand);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .saved-header h3 {
+            color: var(--dark-brown);
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        .saved-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .saved-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .saved-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .saved-item-info {
+            flex: 1;
+        }
+
+        .saved-item-info h4 {
+            color: var(--dark-brown);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .saved-item-info p {
+            color: var(--brown);
+            font-size: 0.85rem;
+        }
+
+        .remove-saved {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .empty-saved {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--brown);
+        }
+
+        .saved-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--sand);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Upload Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--sand);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            margin: 1.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: var(--cream);
+        }
+
+        .upload-area svg {
+            width: 60px;
+            height: 60px;
+            color: var(--brown);
+            margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark-brown);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-brown);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer .logo {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-btn {
+            background: var(--accent);
+            margin-top: 1rem;
+        }
+
+        .upload-btn:hover {
+            background: #b8996a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-image {
+                height: 250px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .trend-card {
+                flex: 0 0 300px;
+            }
+
+            .ba-slider {
+                height: 350px;
+            }
+
+            .saved-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Nestique</div>
+        <div class="nav-links">
+            <a href="#gallery">Explore</a>
+            <a href="#trending">Trends</a>
+            <a href="#products">Products</a>
+            <span class="saved-count" onclick="toggleSidebar()">Saved: <span id="savedCount">0</span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Dream Home</h1>
+            <p>Explore curated interior designs, save your favorites, and transform your space into something extraordinary.</p>
+            <img src="hero-room.jpg" alt="Cozy Modern Room" class="hero-image">
+            <a href="#gallery" class="btn">Explore Rooms</a>
+        </div>
+    </section>
+
+    <!-- Room Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <h2>Room Gallery</h2>
+            <p>Find inspiration for every corner of your home</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Rooms</button>
+            <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+            <button class="filter-btn" data-filter="living">Living Room</button>
+            <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+            <button class="filter-btn" data-filter="bathroom">Bathroom</button>
+            <button class="filter-btn" data-filter="office">Office</button>
+            <button class="filter-btn" data-filter="small">Small Spaces</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be inserted by JS -->
+        </div>
+    </section>
+
+    <!-- Trending Designs Section -->
+    <section class="trending-section" id="trending">
+        <div class="section-header">
+            <h2>Trending Designs</h2>
+            <p>Discover the most popular décor styles this season</p>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel" id="trendCarousel">
+                <div class="trend-card" onclick="expandTrend(this)">
+                    <img src="trend-minimalist.jpg" alt="Minimalist">
+                    <div class="trend-card-content">
+                        <h3>Minimalist</h3>
+                        <p>Clean lines, uncluttered spaces, and a less-is-more philosophy for peaceful living.</p>
+                    </div>
+                </div>
+                <div class="trend-card" onclick="expandTrend(this)">
+                    <img src="trend-boho.jpg" alt="Boho">
+                    <div class="trend-card-content">
+                        <h3>Bohemian</h3>
+                        <p>Layered textures, global influences, and free-spirited vibes that tell your story.</p>
+                    </div>
+                </div>
+                <div class="trend-card" onclick="expandTrend(this)">
+                    <img src="trend-luxury.jpg" alt="Modern Luxury">
+                    <div class="trend-card-content">
+                        <h3>Modern Luxury</h3>
+                        <p>Sophisticated elegance with rich materials and refined details.</p>
+                    </div>
+                </div>
+                <div class="trend-card" onclick="expandTrend(this)">
+                    <img src="trend-scandi.jpg" alt="Scandinavian">
+                    <div class="trend-card-content">
+                        <h3>Scandinavian</h3>
+                        <p>Warm woods, soft textiles, and the Nordic philosophy of hygge.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-btn" onclick="scrollCarousel(-1)">←</button>
+                <button class="carousel-btn" onclick="scrollCarousel(1)">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before & After Section -->
+    <section class="before-after-section" id="beforeafter">
+        <div class="section-header">
+            <h2>Before & After</h2>
+            <p>See the incredible transformations</p>
+        </div>
+
+        <div class="ba-container">
+            <div class="ba-slider-wrapper">
+                <div class="ba-slider" id="baSlider">
+                    <div class="ba-image ba-before">
+                        <img src="before-1.jpg" alt="Before">
+                    </div>
+                    <div class="ba-image ba-after" id="baAfter">
+                        <img src="after-1.jpg" alt="After">
+                    </div>
+                    <div class="ba-handle" id="baHandle"></div>
+                    <div class="ba-handle-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </div>
+                    <div class="ba-labels">
+                        <span class="ba-label">Before</span>
+                        <span class="ba-label">After</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ba-nav">
+                <button class="btn btn-outline" onclick="prevTransformation()">← Previous</button>
+                <button class="btn btn-outline" onclick="nextTransformation()">Next →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <p>Curated décor items to elevate your space</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="product-lamp.jpg" alt="Table Lamp">
+                <div class="product-info">
+                    <h3>Ceramic Table Lamp</h3>
+                    <p>Warm ambient lighting for cozy evenings</p>
+                    <div class="product-price">$129</div>
+                    <button class="view-product-btn" onclick="viewProduct('Ceramic Table Lamp', 129)">View Product</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="product-rug.jpg" alt="Jute Rug">
+                <div class="product-info">
+                    <h3>Handwoven Jute Rug</h3>
+                    <p>Natural fiber texture for any room</p>
+                    <div class="product-price">$249</div>
+                    <button class="view-product-btn" onclick="viewProduct('Handwoven Jute Rug', 249)">View Product</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="product-chair.jpg" alt="Accent Chair">
+                <div class="product-info">
+                    <h3>Wooden Accent Chair</h3>
+                    <p>Scandinavian design meets comfort</p>
+                    <div class="product-price">$399</div>
+                    <button class="view-product-btn" onclick="viewProduct('Wooden Accent Chair', 399)">View Product</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="product-art.jpg" alt="Wall Art">
+                <div class="product-info">
+                    <h3>Abstract Canvas Art</h3>
+                    <p>Neutral tones for modern walls</p>
+                    <div class="product-price">$179</div>
+                    <button class="view-product-btn" onclick="viewProduct('Abstract Canvas Art', 179)">View Product</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Nestique</div>
+        <p>Transform your space into something extraordinary</p>
+        <button class="btn upload-btn" onclick="openUploadModal()">Upload Your Room</button>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2025 Nestique. All rights reserved.</p>
+    </footer>
+
+    <!-- Saved Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="saved-sidebar" id="savedSidebar">
+        <div class="saved-header">
+            <h3>My Saved Ideas</h3>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        <div class="saved-items" id="savedItems">
+            <div class="empty-saved">
+                <p>No saved ideas yet.</p>
+                <p>Start exploring and save your favorites!</p>
+            </div>
+        </div>
+        <div class="saved-footer">
+            <button class="btn" style="width: 100%;" onclick="toggleSidebar()">Continue Exploring</button>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-overlay" onclick="closeUploadModal()"></div>
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeUploadModal()">×</button>
+            <h3>Upload Your Room</h3>
+            <p>Share your space and get personalized design recommendations</p>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>Click to upload or drag and drop</p>
+                <p style="font-size: 0.85rem; color: var(--brown);">JPG, PNG up to 10MB</p>
+            </div>
+            <input type="file" id="fileInput" style="display: none;" accept="image/*" onchange="handleFileUpload(event)">
+            <button class="btn" style="width: 100%;" onclick="document.getElementById('fileInput').click()">Select File</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Gallery Data
+        const galleryData = [
+            { id: 1, image: 'room-bedroom-1.jpg', title: 'Scandinavian Bedroom', category: 'bedroom', desc: 'Peaceful retreat with natural light' },
+            { id: 2, image: 'room-living-1.jpg', title: 'Boho Living Room', category: 'living', desc: 'Warm textures and global accents' },
+            { id: 3, image: 'room-kitchen-1.jpg', title: 'Modern Kitchen', category: 'kitchen', desc: 'Clean lines and marble elegance' },
+            { id: 4, image: 'room-bathroom-1.jpg', title: 'Spa Bathroom', category: 'bathroom', desc: 'Relaxation meets luxury' },
+            { id: 5, image: 'room-office-1.jpg', title: 'Home Office', category: 'office', desc: 'Productivity in style' },
+            { id: 6, image: 'room-small-1.jpg', title: 'Cozy Studio', category: 'small', desc: 'Smart small space solutions' },
+            { id: 7, image: 'room-bedroom-2.jpg', title: 'Master Bedroom', category: 'bedroom', desc: 'Elegant and comfortable' },
+            { id: 8, image: 'room-living-2.jpg', title: 'City View Living', category: 'living', desc: 'Modern urban sanctuary' },
+        ];
+
+        // Saved Items Array
+        let savedItems = [];
+
+        // Initialize Gallery
+        function initGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryData.map(item => `
+                <div class="gallery-item" data-category="${item.category}">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                        <button class="save-btn ${isSaved(item.id) ? 'saved' : ''}" onclick="toggleSave(event, ${item.id})">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved(item.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            ${isSaved(item.id) ? 'Saved' : 'Save Idea'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Gallery
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Check if item is saved
+        function isSaved(id) {
+            return savedItems.some(item => item.id === id);
+        }
+
+        // Toggle Save
+        function toggleSave(event, id) {
+            event.stopPropagation();
+            const item = galleryData.find(g => g.id === id);
+            
+            if (isSaved(id)) {
+                savedItems = savedItems.filter(s => s.id !== id);
+                showToast('Removed from saved ideas');
+            } else {
+                savedItems.push(item);
+                showToast('Saved to your collection!');
+            }
+            
+            updateSavedCount();
+            updateSavedSidebar();
+            initGallery();
+        }
+
+        // Update Saved Count
+        function updateSavedCount() {
+            document.getElementById('savedCount').textContent = savedItems.length;
+        }
+
+        // Update Saved Sidebar
+        function updateSavedSidebar() {
+            const container = document.getElementById('savedItems');
+            
+            if (savedItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-saved">
+                        <p>No saved ideas yet.</p>
+                        <p>Start exploring and save your favorites!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = savedItems.map(item => `
+                <div class="saved-item">
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="saved-item-info">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                    <button class="remove-saved" onclick="removeSaved(${item.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        // Remove from Saved
+        function removeSaved(id) {
+            savedItems = savedItems.filter(s => s.id !== id);
+            updateSavedCount();
+            updateSavedSidebar();
+            initGallery();
+            showToast('Removed from saved ideas');
+        }
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            document.getElementById('savedSidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Carousel Scroll
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('trendCarousel');
+            const scrollAmount = 370;
+            carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // Expand Trend Card
+        function expandTrend(card) {
+            const title = card.querySelector('h3').textContent;
+            showToast(`${title} style - Coming soon with more details!`);
+        }
+
+        // Before & After Slider
+        let isDragging = false;
+        const baSlider = document.getElementById('baSlider');
+        const baHandle = document.getElementById('baHandle');
+        const baAfter = document.getElementById('baAfter');
+
+        function updateSlider(x) {
+            const rect = baSlider.getBoundingClientRect();
+            let percent = ((x - rect.left) / rect.width) * 100;
+            percent = Math.max(0, Math.min(100, percent));
+            
+            baHandle.style.left = percent + '%';
+            baAfter.style.width = percent + '%';
+        }
+
+        baHandle.addEventListener('mousedown', () => isDragging = true);
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) updateSlider(e.clientX);
+        });
+
+        // Touch support for BA slider
+        baHandle.addEventListener('touchstart', () => isDragging = true);
+        document.addEventListener('touchend', () => isDragging = false);
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) updateSlider(e.touches[0].clientX);
+        });
+
+        // Click on slider to move handle
+        baSlider.addEventListener('click', (e) => {
+            if (e.target !== baHandle) updateSlider(e.clientX);
+        });
+
+        // Before/After Transformations
+        const transformations = [
+            { before: 'before-1.jpg', after: 'after-1.jpg' }
+        ];
+        let currentTransform = 0;
+
+        function prevTransformation() {
+            showToast('More transformations coming soon!');
+        }
+
+        function nextTransformation() {
+            showToast('More transformations coming soon!');
+        }
+
+        // View Product
+        function viewProduct(name, price) {
+            showToast(`${name} - $${price} - Added to cart!`);
+        }
+
+        // Upload Modal
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                showToast(`Uploaded: ${file.name} - AI analysis coming soon!`);
+                closeUploadModal();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initGallery();
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
